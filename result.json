@@ -1,0 +1,14 @@
+{
+  "timestamp": 1745577619001500,
+  "mission": "SKYSHIELD-BOREAS-09",
+  "tail": "CALIBER-17",
+  "heading": 101.49874113069352,
+  "altitude": 4294.921797512779,
+  "latitude": 47.87000000377651,
+  "longitude": 14.200000015180558,
+  "packet_index": 38,
+  "recovered_ls_length": 118,
+  "token": "2115a88e1d1cfac7a1415d93e255714a",
+  "iv_proof": "382511434aea35fc06749b9d4a3f6c43",
+  "recovered_ls_sha256": "3c72185f2e88cde157e862cefc8c50d9527d10cdc45c5ddaeb1152ccbe010bd7"
+}

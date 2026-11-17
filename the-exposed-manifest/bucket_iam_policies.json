@@ -1,0 +1,66 @@
+{
+  "mpa-portal-public": {
+    "bindings": [
+      {
+        "members": ["allUsers"],
+        "role": "projects/meridian-port/roles/CustomRole"
+      },
+      {
+        "members": [
+          "projectEditor:meridian-port",
+          "projectOwner:meridian-port"
+        ],
+        "role": "roles/storage.legacyBucketOwner"
+      },
+      {
+        "members": ["projectViewer:meridian-port"],
+        "role": "roles/storage.legacyBucketReader"
+      },
+      {
+        "members": [
+          "projectEditor:meridian-port",
+          "projectOwner:meridian-port"
+        ],
+        "role": "roles/storage.legacyObjectOwner"
+      },
+      {
+        "members": ["projectViewer:meridian-port"],
+        "role": "roles/storage.legacyObjectReader"
+      }
+    ],
+    "etag": "CBE="
+  },
+  "mpa-cargo-internal": {
+    "bindings": [
+      {
+        "members": [
+          "projectEditor:meridian-port",
+          "projectOwner:meridian-port"
+        ],
+        "role": "roles/storage.legacyBucketOwner"
+      },
+      {
+        "members": ["projectViewer:meridian-port"],
+        "role": "roles/storage.legacyBucketReader"
+      },
+      {
+        "members": [
+          "projectEditor:meridian-port",
+          "projectOwner:meridian-port"
+        ],
+        "role": "roles/storage.legacyObjectOwner"
+      },
+      {
+        "members": ["projectViewer:meridian-port"],
+        "role": "roles/storage.legacyObjectReader"
+      },
+      {
+        "members": [
+          "serviceAccount:map-service-account@meridian-port.iam.gserviceaccount.com"
+        ],
+        "role": "roles/storage.objectViewer"
+      }
+    ],
+    "etag": "CAI="
+  }
+}

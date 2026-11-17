@@ -1,0 +1,166 @@
+{
+  "event_id": 3651,
+  "challenge": "The Exposed Manifest",
+  "analysis": "offline only",
+  "submission_status": "not submitted by analysis agent",
+  "flag_format": "unknown; raw answers supplied",
+  "answers": [
+    {
+      "question_number": 1,
+      "question": "Public GCS bucket hosting the website",
+      "answer": "mpa-portal-public",
+      "evidence": [
+        {
+          "file": "bucket_iam_policies.json",
+          "lines": [
+            2,
+            5,
+            6
+          ]
+        },
+        {
+          "file": "bucket_access_logs.csv",
+          "lines": [
+            2
+          ],
+          "detail": "Successful CSS GET from public website bucket."
+        }
+      ]
+    },
+    {
+      "question_number": 2,
+      "question": "Full object path of exposed sensitive configuration",
+      "answer": "mpa-portal-public/.env",
+      "evidence": [
+        {
+          "file": "bucket_access_logs.csv",
+          "lines": [
+            641
+          ],
+          "detail": "Only .env GET, status 200, bucket mpa-portal-public."
+        }
+      ]
+    },
+    {
+      "question_number": 3,
+      "question": "First timestamp UTC exposed configuration accessed",
+      "answer": "2026-02-08T10:00:00Z",
+      "evidence": [
+        {
+          "file": "bucket_access_logs.csv",
+          "lines": [
+            641
+          ],
+          "detail": "time_micros=1770544800369723 -> 2026-02-08T10:00:00.369723Z; precision reduced to required seconds."
+        }
+      ]
+    },
+    {
+      "question_number": 4,
+      "question": "Service account email associated with exposed credentials",
+      "answer": "map-service-account@meridian-port.iam.gserviceaccount.com",
+      "evidence": [
+        {
+          "file": "cloud_access_logs.csv",
+          "lines": [
+            134,
+            166
+          ],
+          "detail": "Authenticated service-account principal from the same IP that fetched .env."
+        }
+      ]
+    },
+    {
+      "question_number": 5,
+      "question": "External IP that downloaded configuration",
+      "answer": "59.250.161.44",
+      "evidence": [
+        {
+          "file": "bucket_access_logs.csv",
+          "lines": [
+            641
+          ]
+        }
+      ]
+    },
+    {
+      "question_number": 6,
+      "question": "Private bucket accessed with stolen credentials",
+      "answer": "mpa-cargo-internal",
+      "evidence": [
+        {
+          "file": "cloud_access_logs.csv",
+          "lines": [
+            138,
+            139,
+            166
+          ]
+        },
+        {
+          "file": "bucket_iam_policies.json",
+          "lines": [
+            33,
+            59,
+            61
+          ]
+        }
+      ]
+    },
+    {
+      "question_number": 7,
+      "question": "First attacker authentication timestamp UTC",
+      "answer": "2026-02-09T11:33:44Z",
+      "evidence": [
+        {
+          "file": "cloud_access_logs.csv",
+          "lines": [
+            134
+          ],
+          "detail": "Earliest timestamp for service-account principal/caller IP. Requested operation denied but identity authenticated; timestamp 2026-02-09T11:33:44.910132161Z."
+        }
+      ]
+    },
+    {
+      "question_number": 8,
+      "question": "Largest downloaded private object",
+      "answer": "manifest-annual.json",
+      "evidence": [
+        {
+          "file": "cloud_access_logs.csv",
+          "lines": [
+            166
+          ],
+          "detail": "storage.objects.get, granted true, requested_bytes=493997, largest among 202 GET records."
+        }
+      ]
+    },
+    {
+      "question_number": 9,
+      "question": "IAM member explicitly granted object read access",
+      "answer": "serviceAccount:map-service-account@meridian-port.iam.gserviceaccount.com",
+      "evidence": [
+        {
+          "file": "bucket_iam_policies.json",
+          "lines": [
+            59,
+            61
+          ]
+        }
+      ]
+    },
+    {
+      "question_number": 10,
+      "question": "Full IAM role identifier",
+      "answer": "roles/storage.objectViewer",
+      "evidence": [
+        {
+          "file": "bucket_iam_policies.json",
+          "lines": [
+            59,
+            61
+          ]
+        }
+      ]
+    }
+  ]
+}

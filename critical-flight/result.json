@@ -1,0 +1,22 @@
+{
+  "challenge": "Critical Flight",
+  "category": "Hardware",
+  "method": "Rendu hors ligne des fichiers Gerber. La chaîne est séparée en deux inscriptions tracées dans les couches cuivre : première partie verticale dans B_Cu (rotation pour la lecture), seconde dans In1_Cu. Aucune exploitation ni exécution de fichier fourni.",
+  "parts": [
+    {
+      "layer": "flight_control_board/HadesMicro-B_Cu.gbr",
+      "text": "HTB{533_7h3_1nn32_w02k1n95",
+      "image": "flag-part-one.png"
+    },
+    {
+      "layer": "flight_control_board/HadesMicro-In1_Cu.gbr",
+      "text": "_0f_313c720n1c5#$@}",
+      "image": "flag-part-two.png"
+    }
+  ],
+  "flag": "HTB{533_7h3_1nn32_w02k1n95_0f_313c720n1c5#$@}",
+  "verification": "Les deux fragments ont été lus visuellement sur les rendus haute résolution.",
+  "submitted": false,
+  "provided_code_executed": false,
+  "renderer": "render_gerber.py"
+}

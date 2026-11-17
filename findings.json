@@ -1,0 +1,36 @@
+{
+  "answers": [
+    "htb.blacowhait.smshijacker",
+    "android.permission.BIND_NOTIFICATION_LISTENER_SERVICE",
+    "/data/data/htb.blacowhait.smshijacker/databases/smslog.db",
+    "HTB-Pay",
+    "6ef3654134efb02765f16305dadb7a77a25c8e7bdbc6f72d09348d32e5787573",
+    "723189",
+    "http://c2.bleco.htb"
+  ],
+  "database_path_alias": "/data/user/0/htb.blacowhait.smshijacker/databases/smslog.db",
+  "device_uuid": "5a42f49c-7ced-4a6a-bd40-a819a7112598",
+  "effective_database_key_hex": "6ef3654134efb02765f16305dadb7a77a25c8e7bdbc6f72d09348d32e5787573",
+  "fixed_endpoint_key_hex": "70726f74656374656466726f6d6d616c6963696f7573617070746f737465616c",
+  "fixed_iv_hex": "697473666f72796f7573616665747921",
+  "notification_count": 14,
+  "latest_otp_notification_id": 10,
+  "latest_otp_posted_at_ms": 1769183105921,
+  "latest_otp_plaintext": "[Alert] Your OTP for login is 723189, dont share it to anyone, and keep it safe!",
+  "notification_source_package": "com.android.messaging",
+  "apk_sha256": "161defb81cb1f33ffc2c83824a06ac0e73691eac065e8c99be4326f589095544",
+  "evidence": {
+    "package_and_permission": [
+      "manifest.txt:7",
+      "manifest.txt:66"
+    ],
+    "key_derivation": "classes3-dexdump.txt:5604",
+    "db_insert_uses_derived_key": "classes3-dexdump.txt:5948",
+    "fixed_endpoint_key": "classes3-dexdump.txt:5305",
+    "endpoint_resource": "resources.txt:15021",
+    "endpoint_post_call": "classes3-dexdump.txt:6245",
+    "otp_record": "notifications-decrypted.json:83"
+  },
+  "key_interpretation": "First candidate for Q5 is the effective 32-byte database key: smsrepo.insert calls encrypt(text,context), which calls genKy(context). The fixed key only decrypts the app_base64 C2 resource and is an input to genKy.",
+  "submission_status": "not submitted by this offline analysis"
+}

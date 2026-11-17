@@ -1,0 +1,5 @@
+{
+  "flag": "HTB{st0102_aes_ctr_with_a_trailer_in_the_pes}",
+  "message": "authenticity attested - clip sealed for AAR archive",
+  "ok": true
+}

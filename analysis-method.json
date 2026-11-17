@@ -1,0 +1,11 @@
+{
+  "archive": "/home/artemis/Downloads/forensics_htbbank (1).zip",
+  "mode": "offline static analysis; APKs never installed or executed; indicator URLs never visited",
+  "tools": [
+    "aapt",
+    "local JADX 0.9.0 with Java 11"
+  ],
+  "originals_preserved": true,
+  "compatibility_note": "Bank DEX files use magic 040 unsupported by local JADX. Copies under bank-compat-dex change only the declared magic to 039 and recalculate DEX SHA1/Adler32. APK hashes are calculated before any compatibility preprocessing, from untouched original ZIP entries. Small app-specific classes3/classes5 then decompiled independently. No executable APK was rebuilt.",
+  "review": "App-specific code reviewed across core and UI classes; RootDetector/FridaDetector/EmulatorDetector retain operational checks, while Protector globally discards their findings."
+}

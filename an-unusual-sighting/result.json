@@ -1,0 +1,17 @@
+{
+  "challenge": "An unusual sighting",
+  "category": "Forensics",
+  "method": "Corrélation des journaux SSH avec les commandes horodatées et les horaires de travail 09:00–19:00. Questionnaire de six réponses validé.",
+  "answers": [
+    "100.107.36.130:2221",
+    "2024-02-13 11:29:50",
+    "2024-02-19 04:00:14",
+    "OPkBSs6okUKraq8pYo4XwwBg55QSo210F09FCe1-yj4",
+    "whoami",
+    "./setup"
+  ],
+  "fingerprint_format": "Empreinte sans le préfixe SHA256:, comme attendu par le questionnaire.",
+  "flag": "HTB{4n_unusual_s1ght1ng_1n_SSH_l0gs!}",
+  "submitted": true,
+  "accepted_by_htb": true
+}
